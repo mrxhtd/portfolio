@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0e0e0e">
 <title>Yousef Al-Hawary — Shopify &amp; Web Development</title>
 <meta name="description" content="Shopify and web developer building high-converting stores, landing pages and custom web apps for fashion, healthcare, logistics and lifestyle brands. Designed in Figma, built in Liquid and code — 4–8 day turnaround.">
 <meta name="author" content="Yousef Al-Hawary">
@@ -30,591 +30,524 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; background: #0a0a0a; color: #e8e4dc; min-height: 100vh; overflow-x: hidden; }
-  .pf-work-url, .pf-work-name { overflow-wrap: anywhere; word-break: break-word; }
-  .pf-nav-links a, .pf-cta, .pf-work-card { -webkit-tap-highlight-color: rgba(232, 228, 220, 0.1); }
+:root{
+  --bg:#0e0e0e; --fg:#fff; --dim:#8a8a8a; --line:rgba(255,255,255,.16);
+  --m:16px; --bar:24px; --gap:8px;
+  --wm-h:calc((100vw - 2 * var(--m)) * .102);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--fg);font:500 16px/1.1 "Inter Tight",Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+img{display:block}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.link:hover{text-decoration-color:transparent}
 
-  .pf-nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 2.5rem; border-bottom: 0.5px solid rgba(232,228,220,0.12); position: sticky; top: 0; background: #0a0a0a; z-index: 100; }
-  .pf-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.04em; color: #e8e4dc; }
-  .pf-nav-links { display: flex; gap: 2rem; list-style: none; }
-  .pf-nav-links a { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(232,228,220,0.5); text-decoration: none; transition: color 0.2s; }
-  .pf-nav-links a:hover { color: #e8e4dc; }
+/* Block wordmark */
+.wm{display:block;width:100%;height:var(--wm-h);fill:#fff}
 
-  .pf-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; border-bottom: 0.5px solid rgba(232,228,220,0.12); }
-  .pf-hero-left { padding: 4rem 2.5rem; display: flex; flex-direction: column; justify-content: flex-end; border-right: 0.5px solid rgba(232,228,220,0.12); }
-  /* Premium card: outer wrap = scroll motion + glow; inner = shine + stronger hover tilt */
-  .pf-hero-card-wrap {
-    max-width: 420px;
-    margin-bottom: 1.75rem;
-    transform-style: preserve-3d;
-    will-change: transform;
-    filter: drop-shadow(0 22px 48px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 32px rgba(255, 210, 130, 0.28));
-    transition: filter 0.4s ease;
-  }
-  .pf-hero-card-wrap:hover {
-    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 48px rgba(255, 230, 160, 0.5));
-  }
-  .pf-hero-card {
-    position: relative;
-    isolation: isolate;
-    border-radius: 10px;
-    padding: 4px;
-    background: linear-gradient(145deg, #faf0c8 0%, #f3e3ac 42%, #e6cf8a 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    transform-style: preserve-3d;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-    overflow: hidden;
-  }
-  .pf-hero-card::before {
-    content: '';
-    position: absolute;
-    inset: -130% -50%;
-    background: linear-gradient(
-      118deg,
-      transparent 36%,
-      rgba(255, 255, 255, 0.12) 43%,
-      rgba(255, 255, 255, 0.92) 50%,
-      rgba(255, 255, 255, 0.15) 57%,
-      transparent 64%
-    );
-    animation: pf-hero-card-shine 4.8s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 2;
-    mix-blend-mode: overlay;
-  }
-  .pf-hero-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 10px;
-    background: radial-gradient(ellipse 130% 90% at 28% -10%, rgba(255, 255, 255, 0.55) 0%, transparent 52%);
-    pointer-events: none;
-    z-index: 1;
-    mix-blend-mode: soft-light;
-    animation: pf-hero-card-gleam 4s ease-in-out infinite alternate;
-  }
-  @keyframes pf-hero-card-shine {
-    0%, 10% { transform: translateX(-48%) translateY(-40%) rotate(26deg); }
-    45%, 55% { transform: translateX(42%) translateY(30%) rotate(26deg); }
-    90%, 100% { transform: translateX(-48%) translateY(-40%) rotate(26deg); }
-  }
-  @keyframes pf-hero-card-gleam {
-    0% { opacity: 0.5; }
-    100% { opacity: 1; }
-  }
-  .pf-hero-card:hover {
-    transform: perspective(780px) rotateX(6deg) rotateY(-9deg) scale(1.035);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.4);
-  }
-  .pf-hero-card-inner {
-    position: relative;
-    z-index: 3;
-    border: 1px solid #bbb;
-    border-radius: 8px;
-    padding: 1.1rem 1.25rem 1.15rem 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-  }
-  .pf-hero-card-mark {
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 500;
-    color: #666;
-    border: 1px solid #bbb;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.4);
-  }
-  .pf-hero-card-copy { min-width: 0; }
-  .pf-hero-card .pf-hero-tag {
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: #666;
-    margin-bottom: 0.35rem;
-  }
-  .pf-hero-card .pf-hero-name {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(26px, 4.2vw, 40px);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    color: #666;
-    margin: 0;
-  }
-  .pf-hero-card .pf-hero-name em { font-style: italic; font-weight: 600; color: rgba(102, 102, 102, 0.78); }
-  .pf-hero-desc { font-size: 15px; font-weight: 300; line-height: 1.7; color: rgba(232,228,220,0.55); max-width: 380px; margin: 2rem 0 3rem; }
-  .pf-cta { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: #0a0a0a; background: #e8e4dc; padding: 14px 28px; border: none; cursor: pointer; transition: opacity 0.2s; font-family: 'DM Sans', sans-serif; text-decoration: none; width: fit-content; }
-  .pf-cta:hover { opacity: 0.85; }
-  .pf-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-  .pf-cta-alt { background: transparent; color: rgba(232,228,220,0.75); border: 0.5px solid rgba(232,228,220,0.25); }
-  .pf-cta-alt:hover { color: #e8e4dc; border-color: rgba(232,228,220,0.5); opacity: 1; }
+/* Nav strip: script keeps it under the wordmark, then pins it to the top */
+.nav{position:fixed;z-index:20;left:var(--m);right:var(--m);top:var(--nav-top,var(--m));height:var(--bar);padding:0 8px;background:#fff;color:#000;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.nav>:last-child{justify-self:end}
+.nav ul{display:flex;gap:4px}
+.nav li:not(:last-child)::after{content:","}
+.nav a:hover,.nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.nav :focus-visible{outline-color:#000;outline-offset:1px}
 
-  .pf-hero-right { display: grid; grid-template-rows: 1fr auto; min-height: 0; }
-  .pf-hero-img {
-    background: #161616;
-    overflow: hidden;
-    border-bottom: 0.5px solid rgba(232,228,220,0.12);
-    min-height: min(72vh, 900px);
-  }
-  .pf-hero-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    display: block;
-  }
-  .pf-stats-row { display: grid; grid-template-columns: 1fr 1fr; }
-  .pf-stat { padding: 2rem; border-right: 0.5px solid rgba(232,228,220,0.12); display: flex; flex-direction: column; justify-content: flex-end; }
-  .pf-stat:last-child { border-right: none; }
-  .pf-stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 400; color: #e8e4dc; line-height: 1; margin-bottom: 6px; }
-  .pf-stat-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(232,228,220,0.35); }
+/* Work reel */
+.work{position:relative}
+.stage-wm{position:absolute;z-index:3;top:var(--m);left:var(--m);right:var(--m);pointer-events:none}
+.card{display:block;background:#1a1a1a;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.reels,.stage-foot{display:none}
+.js .reels{display:block}
+.js .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.js .card{position:absolute;left:50%;top:0;z-index:1;will-change:transform,width,height}
+.js .reels{position:absolute;z-index:0;left:var(--m);right:var(--m);top:var(--mid);border-top:1px solid var(--line);height:90px}
+.reel{position:absolute;top:10px;height:1.25em;overflow:hidden}
+.reel>*{display:block;will-change:transform}
+.reel span span,.reel button{display:block;height:1.25em;line-height:1.25;white-space:nowrap}
+.r-num{left:0;width:2em}
+.r-type{left:8.5%;width:22%}
+.r-name{left:76%;height:5em}
+.r-name button{color:#5e5e5e;text-align:left}
+.r-name button:hover,.r-name button.on{color:#fff}
+.r-sector{right:0;text-align:right;min-width:9em}
+.stage-foot{position:absolute;z-index:4;left:var(--m);right:var(--m);bottom:var(--m);grid-template-columns:1fr minmax(0,34em) 1fr;align-items:end;gap:16px;pointer-events:none}
+.js .stage-foot{display:grid}
+.stage-foot a{pointer-events:auto}
+.stage-foot>:first-child{color:var(--dim)}
+.stage-foot>:first-child:hover{color:#fff}
+.stage-foot>:last-child{justify-self:end;text-align:right}
+.pitch{text-align:center;text-transform:uppercase;font-weight:700;font-size:13px;line-height:1;letter-spacing:-.01em;text-shadow:0 0 14px #0e0e0e,0 0 4px #0e0e0e}
 
-  .pf-section { padding: 4rem 2.5rem; border-bottom: 0.5px solid rgba(232,228,220,0.12); }
-  .pf-section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3rem; }
-  .pf-section-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; color: #e8e4dc; }
-  .pf-section-num { font-size: 11px; letter-spacing: 0.2em; color: rgba(232,228,220,0.3); }
+/* Load-in: wordmark and strip ride up from the bottom, once */
+@media (prefers-reduced-motion:no-preference){
+  .js .stage-wm,.js .nav.intro{animation:rise 1.1s cubic-bezier(.76,0,.18,1) both}
+  .js .reels,.js .stage-foot{animation:show .5s 1s both}
+  @keyframes rise{from{transform:translateY(calc(100svh - var(--wm-h) - var(--bar) - 3 * var(--m)))}}
+  @keyframes show{from{opacity:0}}
+}
 
-  .pf-work-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(232,228,220,0.08); }
-  .pf-work-card { background: #0a0a0a; overflow: hidden; text-decoration: none; display: block; transition: background 0.2s; }
-  .pf-work-card:hover { background: #111; }
-  .pf-hero-img picture, .pf-work-img picture { display: block; width: 100%; height: 100%; }
-  .pf-work-img { height: 220px; background: #141414; overflow: hidden; }
-  .pf-work-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.4s ease; display: block; }
-  .pf-work-card:hover .pf-work-img img { transform: scale(1.04); }
-  .pf-work-info { padding: 1.25rem; }
-  .pf-work-cat { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(232,228,220,0.35); margin-bottom: 6px; }
-  .pf-work-name { font-size: 15px; font-weight: 400; color: #e8e4dc; margin-bottom: 3px; }
-  .pf-work-url { font-size: 11px; color: rgba(232,228,220,0.3); margin-bottom: 3px; }
-  .pf-work-sub { font-size: 12px; color: rgba(232,228,220,0.4); }
-  .pf-work-detail { margin-top: 10px; padding-top: 10px; border-top: 0.5px solid rgba(232,228,220,0.1); font-size: 11px; line-height: 1.6; color: rgba(232,228,220,0.32); }
+/* About */
+.skills,.process,.contact{scroll-margin-top:88px}
+.about{padding:calc(var(--bar) + 2 * var(--m)) var(--m) 0;overflow:clip}
+.big{font-size:clamp(30px,4.5vw,84px);line-height:1;letter-spacing:-.04em;font-weight:500;text-wrap:pretty}
+.big .n{display:inline-block;width:5.2em;letter-spacing:-.02em}
+.intro-text{margin-top:22vh}
+.pair{margin-top:12vh;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--m)}
+.pair .n{grid-column:1;grid-row:1;align-self:start;justify-self:end;padding-right:1.6em}
+.pair-body{grid-column:2;grid-row:1}
+.small{max-width:23em;margin-top:36px;line-height:1.15}
+.small p+p{margin-top:1.15em}
+.poster-track{grid-column:1;grid-row:1;align-self:stretch;perspective:1100px}
+.poster{position:sticky;top:34vh;width:min(17vw,250px);aspect-ratio:.72;margin-left:24%;transform-style:preserve-3d;transform:rotateY(var(--ry,-18deg)) rotateZ(var(--rz,-3deg))}
+.poster>div{position:absolute;inset:0;padding:12px;background:#fff;color:#000;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden}
+.poster>div:last-child{transform:rotateY(180deg)}
+.poster b{font-weight:500;font-size:clamp(20px,2.2vw,34px);line-height:.95;letter-spacing:-.04em}
+.poster small{font-size:13px;line-height:1.05}
 
-  .pf-skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(232,228,220,0.08); }
-  .pf-skill-card { background: #0a0a0a; padding: 2rem 1.5rem; }
-  .pf-skill-icon { width: 28px; height: 28px; margin-bottom: 1.25rem; opacity: 0.6; }
-  .pf-skill-name { font-size: 13px; font-weight: 500; color: #e8e4dc; margin-bottom: 0.75rem; }
-  .pf-skill-items { list-style: none; }
-  .pf-skill-items li { font-size: 12px; color: rgba(232,228,220,0.45); padding: 3px 0; border-bottom: 0.5px solid rgba(232,228,220,0.07); }
-  .pf-skill-items li:last-child { border-bottom: none; }
+/* Skills wheel */
+.skills{margin-top:26vh;text-align:center;perspective:900px}
+.skill{padding:1.6vw 0;transform:rotateX(var(--rx,0deg)) scale(var(--sc,1));opacity:var(--op,1)}
+.skill h3{font-weight:500;text-transform:uppercase;font-size:clamp(36px,8.2vw,150px);line-height:.88;letter-spacing:-.06em}
+.skill p{margin-top:14px;color:#c4c4c4}
 
-  .pf-about { display: grid; grid-template-columns: 1.65fr 1fr; gap: 3.5rem; align-items: start; }
-  .pf-about-body p { font-size: 15px; font-weight: 300; line-height: 1.8; color: rgba(232,228,220,0.55); max-width: 62ch; }
-  .pf-about-body p + p { margin-top: 1.2rem; }
-  .pf-about-facts { display: flex; flex-direction: column; gap: 1.4rem; }
-  .pf-fact-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(232,228,220,0.35); margin-bottom: 6px; }
-  .pf-fact-value { font-size: 14px; line-height: 1.6; color: rgba(232,228,220,0.7); }
+/* Process */
+.process{margin:26vh 0 0 32%}
+.process .big .n{width:4em}
+.steps{margin-top:56px;padding-left:9%}
+.steps li{display:grid;grid-template-columns:9.5em minmax(0,17em);line-height:1.15}
+.steps li+li{margin-top:32px}
+.steps h3{font:inherit}
 
-  .pf-process { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(232,228,220,0.08); }
-  .pf-process-step { background: #0a0a0a; padding: 2rem 1.5rem; }
-  .pf-step-num { font-family: 'Playfair Display', serif; font-size: 11px; color: rgba(232,228,220,0.25); letter-spacing: 0.15em; margin-bottom: 1rem; }
-  .pf-step-title { font-size: 14px; font-weight: 500; color: #e8e4dc; margin-bottom: 0.75rem; }
-  .pf-step-desc { font-size: 12px; line-height: 1.7; color: rgba(232,228,220,0.4); }
+/* Contact */
+.contact{margin-top:26vh}
+.contact .huge{font-weight:500;font-size:clamp(48px,11.4vw,210px);line-height:.86;letter-spacing:-.065em}
+.contact-row{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--m);margin-top:64px;align-items:start}
+.ctas{display:grid;gap:var(--gap);max-width:420px}
+.bar{display:flex;justify-content:space-between;gap:16px;background:#fff;color:#000;padding:13px 12px;border:1px solid #fff}
+.bar:hover{background:transparent;color:#fff}
+.facts>div{display:flex;justify-content:space-between;gap:24px;line-height:1.15}
+.facts>div+div{margin-top:4px}
+.facts dt,.meta dt,.lbl{color:var(--dim);text-transform:uppercase;font-size:13px;line-height:1.4;flex:none}
+.facts dd,.meta dd{text-align:right}
 
-  .pf-contact-wrap { border-bottom: 0.5px solid rgba(232,228,220,0.12); }
-  .pf-contact { display: grid; grid-template-columns: 1fr 1fr; min-height: 300px; }
-  .pf-contact-left { padding: 3.5rem 2.5rem; border-right: 0.5px solid rgba(232,228,220,0.12); display: flex; flex-direction: column; justify-content: space-between; }
-  .pf-contact-right { padding: 3.5rem 2.5rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem; }
-  .pf-contact-heading { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; color: #e8e4dc; line-height: 1.2; }
-  .pf-contact-heading em { font-style: italic; color: rgba(232,228,220,0.45); }
-  .pf-contact-detail { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(232,228,220,0.35); margin-bottom: 4px; }
-  .pf-rate-row { display: flex; align-items: baseline; gap: 8px; }
-  .pf-rate-price { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 400; color: #e8e4dc; line-height: 1.35; }
-  .pf-rate-label { font-size: 12px; color: rgba(232,228,220,0.4); }
-  .pf-tz { font-size: 14px; color: rgba(232,228,220,0.6); }
-  .pf-tag { display: inline-block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(232,228,220,0.45); border: 0.5px solid rgba(232,228,220,0.2); padding: 5px 10px; margin: 2px; }
+/* Footer */
+.foot{margin-top:20vh;border-top:1px solid var(--line);padding:18px var(--m) var(--m)}
+.foot-row{display:grid;grid-template-columns:1fr auto 1fr;font-size:13px;line-height:1.1;text-transform:uppercase;margin-bottom:28px}
+.foot-row>:nth-child(2){text-align:center}
+.foot-row>:last-child{text-align:right}
+.foot-row a:hover{text-decoration:underline}
+.slice{overflow:hidden;margin-bottom:var(--gap)}
 
-  .pf-footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 0.5px solid rgba(232,228,220,0.1); }
-  .pf-footer-text { font-size: 11px; letter-spacing: 0.1em; color: rgba(232,228,220,0.25); }
-  .pf-footer-main { display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-start; min-width: 0; }
-  .pf-footer-contact { font-size: 11px; letter-spacing: 0.06em; line-height: 1.65; color: rgba(232,228,220,0.4); margin: 0; font-weight: 400; }
-  .pf-footer-contact a { color: inherit; text-decoration: none; transition: color 0.2s; }
-  .pf-footer-contact a:hover { color: rgba(232,228,220,0.65); }
-  .pf-avail { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(232,228,220,0.35); }
-  .pf-avail-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+/* Project panel */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;color:#fff;background:rgba(6,6,6,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+dialog::backdrop{background:none}
+.panel{height:100%;display:grid;grid-template-columns:1fr 1fr}
+.panel-l{padding:var(--m);display:flex;flex-direction:column;justify-content:space-between}
+.meta>div{display:flex;justify-content:space-between;gap:24px;line-height:1.15}
+.panel-about{max-width:22em;line-height:1.15}
+.panel-about .lbl{display:block;margin-bottom:4px}
+.panel-end{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.panel-r{overflow:auto;overscroll-behavior:contain;padding:var(--m) var(--m) var(--m) 0;display:flex;flex-direction:column;gap:var(--m)}
+.panel-r img{width:100%;height:auto}
+.panel-r h2{font-weight:500;font-size:clamp(44px,7vw,130px);line-height:.88;letter-spacing:-.06em;margin-top:auto;padding-top:32px;text-wrap:balance}
+@media (prefers-reduced-motion:no-preference){
+  dialog[open]{animation:show .3s both}
+  dialog[open] .panel-r{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{transform:translateY(60%)}}
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    .pf-hero-card::before,
-    .pf-hero-card::after { animation: none; opacity: 0.75; }
-    .pf-hero-card:hover { transform: none; }
-  }
-
-  @media (max-width: 900px) {
-    .pf-hero { grid-template-columns: 1fr; min-height: auto; }
-    .pf-hero-left {
-      border-right: none;
-      border-bottom: 0.5px solid rgba(232,228,220,0.12);
-      padding: 3rem max(1.25rem, env(safe-area-inset-right)) 2.5rem max(1.25rem, env(safe-area-inset-left));
-      justify-content: flex-start;
-    }
-    .pf-hero-right { min-height: min(52vh, 520px); }
-    .pf-hero-img { min-height: min(44vh, 480px); }
-    .pf-work-grid { grid-template-columns: repeat(2, 1fr); }
-    .pf-skills-grid { grid-template-columns: repeat(2, 1fr); }
-    .pf-process { grid-template-columns: repeat(2, 1fr); }
-    .pf-about { grid-template-columns: 1fr; gap: 2.25rem; }
-    .pf-contact { grid-template-columns: 1fr; }
-    .pf-contact-left { border-right: none; border-bottom: 0.5px solid rgba(232,228,220,0.12); }
-    .pf-section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-bottom: 2rem; }
-    .pf-footer { flex-wrap: wrap; justify-content: center; gap: 1rem; text-align: center; }
-    .pf-footer-main { flex: 1 1 100%; align-items: center; text-align: center; }
-    .pf-footer-text, .pf-avail { flex: 1 1 100%; justify-content: center; }
-  }
-  @media (max-width: 600px) {
-    .pf-nav {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 1rem;
-      padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 1rem max(1rem, env(safe-area-inset-left));
-    }
-    .pf-logo { text-align: center; }
-    .pf-nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.25rem;
-      row-gap: 0.5rem;
-    }
-    .pf-nav-links li { flex: 0 0 auto; }
-    .pf-nav-links a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0.35rem 0.6rem;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-    }
-    .pf-work-grid { grid-template-columns: 1fr; }
-    .pf-skills-grid { grid-template-columns: 1fr; }
-    .pf-process { grid-template-columns: 1fr; }
-    .pf-section { padding: 2.5rem max(1.1rem, env(safe-area-inset-right)) 2.5rem max(1.1rem, env(safe-area-inset-left)); }
-    .pf-hero-right { order: -1; min-height: min(40vh, 380px); }
-    .pf-hero-left {
-      border-bottom: none;
-      border-top: 0.5px solid rgba(232,228,220,0.12);
-      padding: 2rem max(1.1rem, env(safe-area-inset-right)) 1.75rem max(1.1rem, env(safe-area-inset-left));
-    }
-    .pf-hero-img { min-height: min(36vh, 340px); }
-    .pf-hero-card-wrap { max-width: none; margin-left: auto; margin-right: auto; }
-    .pf-hero-card:hover { transform: none; }
-    .pf-hero-desc { max-width: none; margin: 1.25rem 0 1.75rem; font-size: 14px; line-height: 1.65; }
-    .pf-cta {
-      width: 100%;
-      max-width: 100%;
-      min-height: 48px;
-      justify-content: center;
-      padding: 14px 20px;
-    }
-    .pf-stats-row { grid-template-columns: 1fr 1fr; }
-    .pf-stat { padding: 1.25rem 0.85rem; }
-    .pf-stat-num { font-size: clamp(26px, 8vw, 34px); }
-    .pf-stat-label { font-size: 10px; letter-spacing: 0.12em; }
-    .pf-section-title { font-size: clamp(22px, 6.5vw, 28px); }
-    .pf-work-img { height: auto; min-height: 200px; aspect-ratio: 16 / 10; }
-    .pf-work-info { padding: 1.1rem 1rem; }
-    .pf-skill-card, .pf-process-step { padding: 1.5rem 1.1rem; }
-    .pf-contact-left, .pf-contact-right {
-      padding: 2rem max(1.1rem, env(safe-area-inset-right)) 2rem max(1.1rem, env(safe-area-inset-left));
-    }
-    .pf-contact-heading { font-size: clamp(1.5rem, 7vw, 2rem); }
-    .pf-rate-price { font-size: clamp(1.35rem, 6vw, 1.75rem); }
-    .pf-footer {
-      flex-direction: column;
-      padding: 1.25rem max(1rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-    }
-  }
+@media (max-width:767px){
+  :root{--m:10px;--bar:30px;--wm-h:calc((100vw - 2 * var(--m)) * .15)}
+  .nav{grid-template-columns:1fr auto}
+  .nav .role{display:none}
+  .js .reels{top:auto;bottom:78px;height:62px;z-index:4;background:var(--bg);left:0;right:0;padding:0}
+  .r-num{left:var(--m)}
+  .r-name{left:calc(var(--m) + 2em);height:1.25em}
+  .r-type{left:calc(var(--m) + 2em);top:32px;width:auto;right:var(--m);color:var(--dim)}
+  .r-sector{right:var(--m)}
+  .stage-foot{left:0;right:0;bottom:0;padding:var(--m);height:78px;background:var(--bg);grid-template-columns:1fr auto}
+  .pitch{display:none}
+  .big .n,.process .big .n{width:auto;margin-right:.6em}
+  .intro-text,.pair{margin-top:14vh}
+  .pair{display:block}
+  .pair .n{padding:0}
+  .poster-track{height:auto;margin:56px 0 0}
+  .poster{position:relative;top:0;width:46vw;margin:0 auto}
+  .poster b{font-size:24px}
+  .skills,.process,.contact{margin-top:18vh}
+  .skill{padding:20px 0}
+  .process{margin-left:0}
+  .steps{padding-left:0;margin-top:40px}
+  .steps li{grid-template-columns:8em 1fr}
+  .contact-row{display:block;margin-top:40px}
+  .ctas{max-width:none;margin-bottom:40px}
+  .foot-row{font-size:12px}
+  .panel{display:flex;flex-direction:column;overflow:auto}
+  .panel-l{display:contents}
+  .meta{padding:var(--m);order:0}
+  .panel-r{order:1;overflow:visible;padding:var(--m);flex:none}
+  .panel-r h2{margin-top:0;padding-top:12px}
+  .panel-end{order:2;padding:var(--m);margin-top:auto}
+}
 </style>
 </head>
 <body>
-
-<nav class="pf-nav">
-  <span class="pf-logo">Yousef Al-Hawary</span>
-  <ul class="pf-nav-links">
+<nav class="nav" aria-label="Main">
+  <span class="role">Shopify &amp; Web Development</span>
+  <ul>
     <li><a href="#work">Work</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#process">Process</a></li>
-    <li><a href="#contact">Contact</a></li>
   </ul>
+  <a href="#contact">Contact</a>
 </nav>
 
-<section class="pf-hero">
-  <div class="pf-hero-left">
-    <div class="pf-hero-card-wrap" id="pf-hero-card-wrap">
-      <div class="pf-hero-card" id="pf-hero-card">
-        <div class="pf-hero-card-inner">
-          <div class="pf-hero-card-mark" aria-hidden="true">Y</div>
-          <div class="pf-hero-card-copy">
-            <p class="pf-hero-tag">Shopify &amp; Web Development</p>
-            <h1 class="pf-hero-name">Yousef<br><em>Al-Hawary</em></h1>
-          </div>
-        </div>
-      </div>
+<main>
+<section class="work" id="work" aria-label="Selected work">
+  <div class="stage">
+    <div class="stage-wm">
+      <h1 class="sr">Yousef Al-Hawary, Shopify &amp; Web Development</h1>
+      <svg class="wm" viewBox="0 0 1215 120" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" transform="translate(0)" d="M0 0H91V60H109V0H200V66L146 80V120H54V80L0 66Z"/><path fill-rule="evenodd" transform="translate(203)" d="M28 0H172L200 12V108L172 120H28L0 108V12ZM91 6V114H109V6Z"/><path fill-rule="evenodd" transform="translate(406)" d="M0 0H91V114H109V0H200V108L172 120H28L0 108Z"/><path fill-rule="evenodd" transform="translate(609)" d="M28 0H172L200 12V48H109V6H91V56H172L200 68V108L172 120H28L0 108V72H91V114H109V64H28L0 52V12Z"/><path fill-rule="evenodd" transform="translate(812)" d="M0 0H200V36H91V44H180V76H91V84H200V120H0Z"/><path fill-rule="evenodd" transform="translate(1015)" d="M0 0H200V44H91V52H180V88H91V120H0Z"/></svg>
     </div>
-    <p class="pf-hero-desc">I design and build high-converting stores, landing pages, and custom web apps for fashion, healthcare, logistics, and lifestyle brands — from pixel-perfect design to clean, live code.</p>
-    <div class="pf-cta-row">
-      <a href="https://wa.me/201026781213" target="_blank" rel="noopener noreferrer" class="pf-cta">WhatsApp me ↗</a>
-      <a href="mailto:mxhdtr@gmail.com" class="pf-cta pf-cta-alt">Email ↗</a>
-    </div>
-  </div>
-  <div class="pf-hero-right">
-    <div class="pf-hero-img">
-      <picture><source srcset="images/hero-navilink.webp" type="image/webp"><img src="images/hero-navilink.jpg" width="1200" height="682" loading="eager" decoding="async" fetchpriority="high" alt="NaviLink — featured project"></picture>
-    </div>
-    <div class="pf-stats-row">
-      <div class="pf-stat">
-        <div class="pf-stat-num">4–8</div>
-        <div class="pf-stat-label">Day turnaround</div>
-      </div>
-      <div class="pf-stat">
-        <div class="pf-stat-num">06</div>
-        <div class="pf-stat-label">Projects shipped</div>
-      </div>
+    <a class="card" href="https://estiadentalclinic.vercel.app" target="_blank" rel="noopener noreferrer" data-name="Estia Dental Clinic" data-type="Clinic site, booking" data-industry="Healthcare / Dental" data-sector="Healthcare" data-about="Clinic site with appointment booking, treatments, doctors and results sections." data-images="estia">
+      <picture><source srcset="images/estia.webp" type="image/webp"><img src="images/estia.jpg" width="1200" height="648" alt="Estia Dental Clinic: Clinic site with appointment booking, treatments, doctors and results sections." decoding="async" fetchpriority="high"></picture>
+    </a>
+    <a class="card" href="https://navilink-eg.vercel.app" target="_blank" rel="noopener noreferrer" data-name="NaviLink" data-type="Freight platform, rates &amp; tracking" data-industry="Logistics" data-sector="Logistics" data-about="Freight platform for rates and tracking. FCL / LCL / air quoting across 190 ports, ranked by total cost." data-images="navilink">
+      <picture><source srcset="images/navilink.webp" type="image/webp"><img src="images/navilink.jpg" width="1200" height="648" alt="NaviLink: Freight platform for rates and tracking. FCL / LCL / air quoting across 190 ports, ranked by total cost." decoding="async"></picture>
+    </a>
+    <a class="card" href="https://pwt-sales.vercel.app" target="_blank" rel="noopener noreferrer" data-name="PWT Sales" data-type="CRM system" data-industry="CRM / Internal tool" data-sector="Internal tool" data-about="CRM system for PWT, covering sales pipeline and client tracking. Four pipeline stages, sortable table, CSV export." data-images="pwt">
+      <picture><source srcset="images/pwt.webp" type="image/webp"><img src="images/pwt.jpg" width="1200" height="648" alt="PWT Sales: CRM system for PWT, covering sales pipeline and client tracking. Four pipeline stages, sortable table, CSV export." decoding="async"></picture>
+    </a>
+    <a class="card" href="https://bridebox-egy.vercel.app" target="_blank" rel="noopener noreferrer" data-name="Bride Box" data-type="Online store, EN / AR" data-industry="Bridal / E-commerce" data-sector="Bridal" data-about="Bilingual online store with path-based EN / AR routing and WhatsApp ordering." data-images="bridebox">
+      <picture><source srcset="images/bridebox.webp" type="image/webp"><img src="images/bridebox.jpg" width="1200" height="648" alt="Bride Box: Bilingual online store with path-based EN / AR routing and WhatsApp ordering." decoding="async"></picture>
+    </a>
+    <a class="card" href="https://primemedicalwear.vercel.app" target="_blank" rel="noopener noreferrer" data-name="Prime Medical Wear" data-type="Landing page" data-industry="Medical / Professional" data-sector="Medical" data-about="Conversion-focused landing page with product, sizing and returns pages, and nationwide shipping." data-images="prime-medical-wear">
+      <picture><source srcset="images/prime-medical-wear.webp" type="image/webp"><img src="images/prime-medical-wear.jpg" width="1200" height="648" alt="Prime Medical Wear: Conversion-focused landing page with product, sizing and returns pages, and nationwide shipping." decoding="async"></picture>
+    </a>
+    <a class="card" href="https://smile-artists.com" target="_blank" rel="noopener noreferrer" data-name="Smile Artists" data-type="Professional site, CRO" data-industry="Healthcare / Services" data-sector="Healthcare" data-about="CRO-optimized professional site with treatments, before &amp; after, pricing and testimonials." data-images="smile-artists">
+      <picture><source srcset="images/smile-artists.webp" type="image/webp"><img src="images/smile-artists.jpg" width="1200" height="648" alt="Smile Artists: CRO-optimized professional site with treatments, before &amp; after, pricing and testimonials." decoding="async"></picture>
+    </a>
+    <div class="reels" aria-hidden="true"></div>
+    <div class="stage-foot">
+      <a href="mailto:mxhdtr@gmail.com">mxhdtr@gmail.com</a>
+      <p class="pitch">I design and build high-converting stores, landing pages, and custom web apps for fashion, healthcare, logistics, and lifestyle brands.</p>
+      <a class="link" href="https://wa.me/201026781213" target="_blank" rel="noopener noreferrer">WhatsApp me</a>
     </div>
   </div>
 </section>
 
-<section class="pf-section" id="work">
-  <div class="pf-section-header">
-    <h2 class="pf-section-title">Selected work</h2>
-    <span class="pf-section-num">01</span>
+<section class="about" id="about">
+  <h2 class="sr">About</h2>
+  <svg class="wm" viewBox="0 0 1012 120" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" transform="translate(0)" d="M28 0H172L200 12V120H109V84H91V120H0V12ZM91 6V76H109V6Z"/><path fill-rule="evenodd" transform="translate(203)" d="M0 0H172L200 12V50L182 60L200 70V108L172 120H0ZM91 6V56H109V6ZM91 64V114H109V64Z"/><path fill-rule="evenodd" transform="translate(406)" d="M28 0H172L200 12V108L172 120H28L0 108V12ZM91 6V114H109V6Z"/><path fill-rule="evenodd" transform="translate(609)" d="M0 0H91V114H109V0H200V108L172 120H28L0 108Z"/><path fill-rule="evenodd" transform="translate(812)" d="M0 0H200V42H146V120H54V42H0Z"/></svg>
+  <p class="big intro-text"><span class="n">(1)</span>I'm Yousef, a designer and developer based in Egypt, working across Shopify and custom web development. I build the storefront and the software behind it.</p>
+
+  <div class="pair">
+    <span class="big n">(2)</span>
+    <div class="pair-body">
+      <p class="big">A bridal store, a dental clinic, a freight platform and an internal sales CRM don't need the same tool.</p>
+      <div class="small">
+        <p>That range is deliberate. Liquid themes and page builders on one side, React and Next.js applications on the other. I'd rather pick the right one than sell the same build to every client.</p>
+        <p>I work directly with founders and small teams: brief and audit, design in Figma, then build and launch. Landing pages turn around in four to eight days; larger builds are scoped per project.</p>
+      </div>
+    </div>
+    <div class="poster-track">
+      <div class="poster">
+        <div><b>Landing pages in 4–8 days</b><small>Shopify, Liquid,<br>Next.js, Figma</small></div>
+        <div><b>6 projects shipped</b><small>Bridal, healthcare, medical, logistics, internal tools</small></div>
+      </div>
+    </div>
   </div>
-  <div class="pf-work-grid">
-    <a href="https://estiadentalclinic.vercel.app" target="_blank" rel="noopener noreferrer" class="pf-work-card">
-      <div class="pf-work-img"><picture><source srcset="images/estia.webp" type="image/webp"><img src="images/estia.jpg" width="1200" height="648" loading="lazy" decoding="async" alt="Estia Dental Clinic"></picture></div>
-      <div class="pf-work-info">
-        <div class="pf-work-cat">Healthcare / Dental</div>
-        <div class="pf-work-name">Estia Dental Clinic</div>
-        <div class="pf-work-url">estiadentalclinic.vercel.app</div>
-        <div class="pf-work-sub">Clinic site — Appointment booking</div>
-        <div class="pf-work-detail">Appointment booking, treatments, doctors and results sections</div>
-      </div>
-    </a>
 
-    <a href="https://navilink-eg.vercel.app" target="_blank" rel="noopener noreferrer" class="pf-work-card">
-      <div class="pf-work-img"><picture><source srcset="images/navilink.webp" type="image/webp"><img src="images/navilink.jpg" width="1200" height="648" loading="lazy" decoding="async" alt="NaviLink"></picture></div>
-      <div class="pf-work-info">
-        <div class="pf-work-cat">Logistics</div>
-        <div class="pf-work-name">NaviLink</div>
-        <div class="pf-work-url">navilink-eg.vercel.app</div>
-        <div class="pf-work-sub">Freight platform — Rates &amp; tracking</div>
-        <div class="pf-work-detail">FCL / LCL / air quoting across 190 ports, ranked by total cost</div>
-      </div>
-    </a>
+  <section class="skills" id="skills" aria-label="Skills and tools">
+    <div class="skill"><h3>Shopify</h3><p>Liquid templating, Theme editor / OS 2.0, Dawn &amp; custom themes, Pagefly / GemPages / Replo</p></div>
+    <div class="skill"><h3>Web development</h3><p>React / Next.js, HTML / CSS / JavaScript, Custom web apps, Deployment on Vercel</p></div>
+    <div class="skill"><h3>CRO &amp; optimization</h3><p>Conversion audits, A/B testing, UX best practices, Speed optimization</p></div>
+    <div class="skill"><h3>Design</h3><p>Figma, Framer, Adobe Suite, Brand assets &amp; banners</p></div>
+  </section>
 
-    <a href="https://pwt-sales.vercel.app" target="_blank" rel="noopener noreferrer" class="pf-work-card">
-      <div class="pf-work-img"><picture><source srcset="images/pwt.webp" type="image/webp"><img src="images/pwt.jpg" width="1200" height="648" loading="lazy" decoding="async" alt="PWT Sales"></picture></div>
-      <div class="pf-work-info">
-        <div class="pf-work-cat">CRM / Internal tool</div>
-        <div class="pf-work-name">PWT Sales</div>
-        <div class="pf-work-url">pwt-sales.vercel.app</div>
-        <div class="pf-work-sub">CRM system for PWT — Sales pipeline &amp; client tracking</div>
-        <div class="pf-work-detail">Four pipeline stages, sortable table, CSV export</div>
-      </div>
-    </a>
+  <section class="process" id="process">
+    <h2 class="big"><span class="n">(3)</span>How I work, from brief to launch.</h2>
+    <ol class="steps">
+      <li><h3><span class="link">Brief &amp; audit</span></h3><p>Understand the brand, niche, and goals. Audit the existing site or store if there is one.</p></li>
+      <li><h3><span class="link">Design</span></h3><p>Wireframe and design in Figma — clean, modern, and conversion-focused.</p></li>
+      <li><h3><span class="link">Build &amp; code</span></h3><p>Build in Shopify with Liquid or a page builder, or custom in Next.js — whichever the project calls for.</p></li>
+      <li><h3><span class="link">Review &amp; launch</span></h3><p>QA, revisions, and fast delivery. Post-launch support included.</p></li>
+    </ol>
+  </section>
 
-    <a href="https://bridebox-egy.vercel.app" target="_blank" rel="noopener noreferrer" class="pf-work-card">
-      <div class="pf-work-img"><picture><source srcset="images/bridebox.webp" type="image/webp"><img src="images/bridebox.jpg" width="1200" height="648" loading="lazy" decoding="async" alt="Bride Box"></picture></div>
-      <div class="pf-work-info">
-        <div class="pf-work-cat">Bridal / E-commerce</div>
-        <div class="pf-work-name">Bride Box</div>
-        <div class="pf-work-url">bridebox-egy.vercel.app</div>
-        <div class="pf-work-sub">Online store — Bilingual EN / AR</div>
-        <div class="pf-work-detail">Path-based EN / AR routing, WhatsApp ordering</div>
+  <section class="contact" id="contact">
+    <h2 class="huge">Let's build something great.</h2>
+    <div class="contact-row">
+      <div class="ctas">
+        <a class="bar" href="https://wa.me/201026781213" target="_blank" rel="noopener noreferrer"><span>WhatsApp me</span><span>+201026781213</span></a>
+        <a class="bar" href="mailto:mxhdtr@gmail.com"><span>Email</span><span>mxhdtr@gmail.com</span></a>
       </div>
-    </a>
-
-    <a href="https://primemedicalwear.vercel.app" target="_blank" rel="noopener noreferrer" class="pf-work-card">
-      <div class="pf-work-img"><picture><source srcset="images/prime-medical-wear.webp" type="image/webp"><img src="images/prime-medical-wear.jpg" width="1200" height="648" loading="lazy" decoding="async" alt="Prime Medical Wear"></picture></div>
-      <div class="pf-work-info">
-        <div class="pf-work-cat">Medical / Professional</div>
-        <div class="pf-work-name">Prime Medical Wear</div>
-        <div class="pf-work-url">primemedicalwear.vercel.app</div>
-        <div class="pf-work-sub">Landing page — Conversion-focused</div>
-        <div class="pf-work-detail">Product, sizing and returns pages, nationwide shipping</div>
-      </div>
-    </a>
-
-    <a href="https://smile-artists.com" target="_blank" rel="noopener noreferrer" class="pf-work-card">
-      <div class="pf-work-img"><picture><source srcset="images/smile-artists.webp" type="image/webp"><img src="images/smile-artists.jpg" width="1200" height="648" loading="lazy" decoding="async" alt="Smile Artists"></picture></div>
-      <div class="pf-work-info">
-        <div class="pf-work-cat">Healthcare / Services</div>
-        <div class="pf-work-name">Smile Artists</div>
-        <div class="pf-work-url">smile-artists.com</div>
-        <div class="pf-work-sub">Professional site — CRO optimized</div>
-        <div class="pf-work-detail">Treatments, before &amp; after, pricing and testimonials</div>
-      </div>
-    </a>
-  </div>
+      <dl class="facts">
+        <div><dt>Based in:</dt><dd>Egypt (UTC+3), flexible EST overlap</dd></div>
+        <div><dt>Builds with:</dt><dd>Shopify &amp; Liquid, Next.js / React, Figma</dd></div>
+        <div><dt>Sectors:</dt><dd>Bridal, healthcare, medical, logistics, internal tools</dd></div>
+        <div><dt>Engagements:</dt><dd>Landing pages, store builds &amp; web apps, scoped per project</dd></div>
+        <div><dt>Availability:</dt><dd>Open for new projects</dd></div>
+      </dl>
+    </div>
+  </section>
 </section>
+</main>
 
-<section class="pf-section" id="about">
-  <div class="pf-section-header">
-    <h2 class="pf-section-title">About</h2>
-    <span class="pf-section-num">02</span>
+<footer class="foot">
+  <div class="foot-row">
+    <p>Yousef Al-Hawary<br>Shopify &amp; Web Development</p>
+    <p><a href="mailto:mxhdtr@gmail.com">Email</a><br><a href="https://wa.me/201026781213" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+    <p>Available<br>for projects</p>
   </div>
-  <div class="pf-about">
-    <div class="pf-about-body">
-      <p>I'm Yousef — a designer and developer based in Egypt, working across Shopify and custom web development. I build the storefront and the software behind it: Liquid themes and page builders on one side, React and Next.js applications on the other.</p>
-      <p>That range is deliberate. A bridal store, a dental clinic, a freight platform and an internal sales CRM don't need the same tool, and I'd rather pick the right one than sell the same build to every client.</p>
-      <p>I work directly with founders and small teams — brief and audit, design in Figma, then build and launch. Landing pages turn around in four to eight days; larger builds are scoped per project. I'm on UTC+3 and keep a flexible overlap with EST.</p>
-    </div>
-    <div class="pf-about-facts">
-      <div>
-        <div class="pf-fact-label">Based in</div>
-        <div class="pf-fact-value">Egypt (UTC+3) — flexible EST overlap</div>
-      </div>
-      <div>
-        <div class="pf-fact-label">Builds with</div>
-        <div class="pf-fact-value">Shopify &amp; Liquid · Next.js / React · Figma</div>
-      </div>
-      <div>
-        <div class="pf-fact-label">Sectors</div>
-        <div class="pf-fact-value">Bridal, healthcare, medical, logistics, internal tools</div>
-      </div>
-      <div>
-        <div class="pf-fact-label">Availability</div>
-        <div class="pf-fact-value">Open for new projects</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="pf-section" id="skills">
-  <div class="pf-section-header">
-    <h2 class="pf-section-title">Skills & tools</h2>
-    <span class="pf-section-num">03</span>
-  </div>
-  <div class="pf-skills-grid">
-    <div class="pf-skill-card">
-      <svg class="pf-skill-icon" viewBox="0 0 28 28" fill="none" stroke="#e8e4dc" stroke-width="1.2"><rect x="3" y="3" width="22" height="22" rx="2"/><path d="M9 10h10M9 14h7M9 18h9"/></svg>
-      <div class="pf-skill-name">Shopify</div>
-      <ul class="pf-skill-items"><li>Liquid templating</li><li>Theme editor / OS 2.0</li><li>Dawn & custom themes</li><li>Pagefly / GemPages / Replo</li></ul>
-    </div>
-    <div class="pf-skill-card">
-      <svg class="pf-skill-icon" viewBox="0 0 28 28" fill="none" stroke="#e8e4dc" stroke-width="1.2"><path d="M10 9l-5 5 5 5M18 9l5 5-5 5M16 5l-4 18"/></svg>
-      <div class="pf-skill-name">Web Development</div>
-      <ul class="pf-skill-items"><li>React / Next.js</li><li>HTML / CSS / JavaScript</li><li>Custom web apps</li><li>Deployment on Vercel</li></ul>
-    </div>
-    <div class="pf-skill-card">
-      <svg class="pf-skill-icon" viewBox="0 0 28 28" fill="none" stroke="#e8e4dc" stroke-width="1.2"><path d="M4 20l6-6 4 4 6-8 4 4"/><circle cx="22" cy="8" r="2"/></svg>
-      <div class="pf-skill-name">CRO & Optimization</div>
-      <ul class="pf-skill-items"><li>Conversion audits</li><li>A/B testing</li><li>UX best practices</li><li>Speed optimization</li></ul>
-    </div>
-    <div class="pf-skill-card">
-      <svg class="pf-skill-icon" viewBox="0 0 28 28" fill="none" stroke="#e8e4dc" stroke-width="1.2"><rect x="3" y="3" width="10" height="10" rx="1"/><rect x="15" y="3" width="10" height="10" rx="1"/><rect x="3" y="15" width="10" height="10" rx="1"/><rect x="15" y="15" width="10" height="10" rx="1"/></svg>
-      <div class="pf-skill-name">Design</div>
-      <ul class="pf-skill-items"><li>Figma</li><li>Framer</li><li>Adobe Suite</li><li>Brand assets & banners</li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="pf-section" id="process">
-  <div class="pf-section-header">
-    <h2 class="pf-section-title">How I work</h2>
-    <span class="pf-section-num">04</span>
-  </div>
-  <div class="pf-process">
-    <div class="pf-process-step"><div class="pf-step-num">01</div><div class="pf-step-title">Brief & audit</div><div class="pf-step-desc">Understand the brand, niche, and goals. Audit the existing site or store if there is one.</div></div>
-    <div class="pf-process-step"><div class="pf-step-num">02</div><div class="pf-step-title">Design</div><div class="pf-step-desc">Wireframe and design in Figma — clean, modern, and conversion-focused.</div></div>
-    <div class="pf-process-step"><div class="pf-step-num">03</div><div class="pf-step-title">Build & code</div><div class="pf-step-desc">Build in Shopify with Liquid or a page builder, or custom in Next.js — whichever the project calls for.</div></div>
-    <div class="pf-process-step"><div class="pf-step-num">04</div><div class="pf-step-title">Review & launch</div><div class="pf-step-desc">QA, revisions, and fast delivery. Post-launch support included.</div></div>
-  </div>
-</section>
-
-<div class="pf-contact-wrap" id="contact">
-  <div class="pf-contact">
-    <div class="pf-contact-left">
-      <h2 class="pf-contact-heading">Let's build<br>something <em>great.</em></h2>
-      <div>
-        <span class="pf-tag">Shopify</span><span class="pf-tag">Liquid</span><span class="pf-tag">Next.js / React</span><span class="pf-tag">Figma</span><span class="pf-tag">Framer</span><span class="pf-tag">CRO</span><span class="pf-tag">Graphic Design</span><span class="pf-tag">Egypt / EST Overlap</span>
-      </div>
-    </div>
-    <div class="pf-contact-right">
-      <div>
-        <div class="pf-contact-detail">Engagements</div>
-        <div class="pf-rate-row">
-          <span class="pf-rate-price">Landing pages, store builds &amp; web apps</span>
-        </div>
-        <div class="pf-rate-label" style="margin-top:6px;">Scoped per project — 4–8 day turnaround on landers</div>
-      </div>
-      <div>
-        <div class="pf-contact-detail">Timezone</div>
-        <div class="pf-tz">Egypt (UTC+3) — flexible EST overlap</div>
-      </div>
-      <div class="pf-cta-row" style="margin-top:1rem;">
-        <a href="https://wa.me/201026781213" target="_blank" rel="noopener noreferrer" class="pf-cta">WhatsApp me ↗</a>
-        <a href="mailto:mxhdtr@gmail.com" class="pf-cta pf-cta-alt">Email ↗</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<footer class="pf-footer">
-  <div class="pf-footer-main">
-    <span class="pf-footer-text">Yousef Al-Hawary — Shopify & Web Development</span>
-    <p class="pf-footer-contact">
-      <a href="mailto:mxhdtr@gmail.com">mxhdtr@gmail.com</a><br>
-      WhatsApp <a href="https://wa.me/201026781213" rel="noopener noreferrer">+201026781213</a>
-    </p>
-  </div>
-  <div class="pf-avail"><div class="pf-avail-dot"></div>Available for projects</div>
+  <div class="slice" style="height:calc(var(--wm-h) * .22)"><svg class="wm" viewBox="0 0 1215 120" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" transform="translate(0)" d="M0 0H91V60H109V0H200V66L146 80V120H54V80L0 66Z"/><path fill-rule="evenodd" transform="translate(203)" d="M28 0H172L200 12V108L172 120H28L0 108V12ZM91 6V114H109V6Z"/><path fill-rule="evenodd" transform="translate(406)" d="M0 0H91V114H109V0H200V108L172 120H28L0 108Z"/><path fill-rule="evenodd" transform="translate(609)" d="M28 0H172L200 12V48H109V6H91V56H172L200 68V108L172 120H28L0 108V72H91V114H109V64H28L0 52V12Z"/><path fill-rule="evenodd" transform="translate(812)" d="M0 0H200V36H91V44H180V76H91V84H200V120H0Z"/><path fill-rule="evenodd" transform="translate(1015)" d="M0 0H200V44H91V52H180V88H91V120H0Z"/></svg></div>
+  <div class="slice" style="height:calc(var(--wm-h) * .46)"><svg class="wm" viewBox="0 0 1215 120" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" transform="translate(0)" d="M0 0H91V60H109V0H200V66L146 80V120H54V80L0 66Z"/><path fill-rule="evenodd" transform="translate(203)" d="M28 0H172L200 12V108L172 120H28L0 108V12ZM91 6V114H109V6Z"/><path fill-rule="evenodd" transform="translate(406)" d="M0 0H91V114H109V0H200V108L172 120H28L0 108Z"/><path fill-rule="evenodd" transform="translate(609)" d="M28 0H172L200 12V48H109V6H91V56H172L200 68V108L172 120H28L0 108V72H91V114H109V64H28L0 52V12Z"/><path fill-rule="evenodd" transform="translate(812)" d="M0 0H200V36H91V44H180V76H91V84H200V120H0Z"/><path fill-rule="evenodd" transform="translate(1015)" d="M0 0H200V44H91V52H180V88H91V120H0Z"/></svg></div>
+  <svg class="wm" viewBox="0 0 1215 120" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" transform="translate(0)" d="M0 0H91V60H109V0H200V66L146 80V120H54V80L0 66Z"/><path fill-rule="evenodd" transform="translate(203)" d="M28 0H172L200 12V108L172 120H28L0 108V12ZM91 6V114H109V6Z"/><path fill-rule="evenodd" transform="translate(406)" d="M0 0H91V114H109V0H200V108L172 120H28L0 108Z"/><path fill-rule="evenodd" transform="translate(609)" d="M28 0H172L200 12V48H109V6H91V56H172L200 68V108L172 120H28L0 108V72H91V114H109V64H28L0 52V12Z"/><path fill-rule="evenodd" transform="translate(812)" d="M0 0H200V36H91V44H180V76H91V84H200V120H0Z"/><path fill-rule="evenodd" transform="translate(1015)" d="M0 0H200V44H91V52H180V88H91V120H0Z"/></svg>
 </footer>
+
+<dialog id="panel" aria-labelledby="p-name">
+  <div class="panel">
+    <div class="panel-l">
+      <dl class="meta">
+        <div><dt>Client:</dt><dd data-f="name"></dd></div>
+        <div><dt>Industry:</dt><dd data-f="industry"></dd></div>
+        <div><dt>Project:</dt><dd data-f="type"></dd></div>
+      </dl>
+      <div class="panel-end">
+        <div class="panel-about"><span class="lbl">About:</span><p data-f="about"></p></div>
+        <button class="link" id="p-close" type="button">Close</button>
+      </div>
+    </div>
+    <div class="panel-r" tabindex="-1">
+      <div id="p-images" style="display:contents"></div>
+      <a class="bar" id="p-visit" target="_blank" rel="noopener noreferrer"><span>Visit site</span><span id="p-url"></span></a>
+      <h2 id="p-name" data-f="name"></h2>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (function () {
-  var wrap = document.getElementById('pf-hero-card-wrap');
-  var hero = document.querySelector('.pf-hero');
-  if (!wrap || !hero) return;
+  var root = document.documentElement;
+  var work = document.getElementById('work');
+  var stage = work.querySelector('.stage');
+  var wm = work.querySelector('.stage-wm');
+  var nav = document.querySelector('.nav');
+  var cards = Array.prototype.slice.call(work.querySelectorAll('.card'));
+  var N = cards.length;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Text reels on the centre line */
+  var reelsEl = work.querySelector('.reels');
+  function reel(cls, items, tag) {
+    var box = document.createElement('div');
+    var track = document.createElement('span');
+    box.className = 'reel ' + cls;
+    items.forEach(function (text) {
+      var el = document.createElement(tag || 'span');
+      el.textContent = text;
+      if (tag === 'button') { el.type = 'button'; el.tabIndex = -1; }
+      track.appendChild(el);
+    });
+    box.appendChild(track);
+    reelsEl.appendChild(box);
+    return track;
+  }
+  var pick = function (key) { return cards.map(function (c) { return c.dataset[key]; }); };
+  var names = pick('name');
+  var tracks = [
+    reel('r-num', cards.map(function (c, i) { return i + 1; })),
+    reel('r-type', pick('type')),
+    reel('r-name', names.concat(names.slice(0, 3)), 'button'),
+    reel('r-sector', pick('sector'))
+  ];
+  var nameBtns = Array.prototype.slice.call(tracks[2].children);
 
-  function updateScrollCard() {
-    if (reduceMotion || window.innerWidth <= 600) {
-      wrap.style.transform = '';
-      return;
-    }
-    var rect = hero.getBoundingClientRect();
-    var vh = window.innerHeight || 1;
-    var range = vh + rect.height * 0.55;
-    var t = 1 - rect.bottom / range;
-    t = Math.max(0, Math.min(1, t));
-    var lift = (0.5 - t) * 36;
-    var rotX = (t - 0.5) * 10;
-    var rotY = (t - 0.5) * -7;
-    var rotZ = (t - 0.5) * 5;
-    wrap.style.transform =
-      'perspective(920px) translateY(' +
-      lift.toFixed(1) +
-      'px) rotateX(' +
-      rotX.toFixed(2) +
-      'deg) rotateY(' +
-      rotY.toFixed(2) +
-      'deg) rotateZ(' +
-      rotZ.toFixed(2) +
-      'deg)';
+  /* Layout */
+  var vw, vh, step, mid, big, thumb, barTop, stageEnd;
+  function measure() {
+    vw = root.clientWidth;
+    vh = stage.clientHeight;
+    var phone = vw < 768;
+    step = vh * 0.75;
+    work.style.height = vh + step * (N - 1) + vh * 0.35 + 'px';
+    barTop = wm.offsetTop + wm.offsetHeight + (phone ? 10 : 16);
+    stageEnd = work.offsetHeight - vh;
+    var top = barTop + 30, bottom = phone ? vh - 140 : vh;
+    mid = Math.round(top + (bottom - top) * 0.5);
+    var bw = phone ? vw * 0.86 : Math.min(vw * 0.42, (vh - top) * 0.95);
+    big = { w: bw, h: bw / 1.852 };
+    var tw = phone ? vw * 0.5 : bw * 0.56;
+    thumb = { w: tw, h: tw * 0.96 };
+    stage.style.setProperty('--mid', mid + 'px');
+    draw(true);
   }
 
-  window.addEventListener('scroll', updateScrollCard, { passive: true });
-  window.addEventListener('resize', updateScrollCard, { passive: true });
-  updateScrollCard();
+  /* Hold each project at rest, then move quickly to the next */
+  function settle(p) {
+    var i = Math.floor(p), t = p - i;
+    t = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    return i + t;
+  }
 
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function (e) {
-    reduceMotion = e.matches;
-    updateScrollCard();
+  var pos = 0, vel = 0, active = -1, raf = 0, last = 0;
+
+  /* Bow the sides of a card around the centre line while the reel is moving */
+  function bend(w, h, cy, amount) {
+    if (Math.abs(amount) < 0.4) return 'none';
+    var right = [], left = [], k = 8;
+    for (var j = 0; j <= k; j++) {
+      var y = (h * j) / k;
+      var far = (cy - h / 2 + y - mid) / vh;
+      var inset = clamp(amount * far * far * 5, 0, w * 0.14).toFixed(1);
+      right.push('calc(100% - ' + inset + 'px) ' + y.toFixed(1) + 'px');
+      left.unshift(inset + 'px ' + y.toFixed(1) + 'px');
+    }
+    return 'polygon(' + right.concat(left).join(',') + ')';
+  }
+
+  function draw(snap) {
+    raf = 0;
+    /* Frames elapsed at 60fps, so the motion runs at one speed on every display */
+    var time = performance.now(), f = clamp((time - last) / 16.67, 0.2, 4);
+    last = time;
+    var y = window.scrollY;
+    nav.style.setProperty('--nav-top', Math.max(vw < 768 ? 10 : 16, barTop - Math.max(0, y - stageEnd)) + 'px');
+    var target = settle(clamp(y / step, 0, N - 1));
+    var before = pos;
+    pos = snap || calm.matches ? target : pos + (target - pos) * (1 - Math.pow(0.86, f));
+    if (Math.abs(target - pos) < 0.0005) pos = target;
+    vel += ((calm.matches || snap ? 0 : Math.abs(pos - before) / f) - vel) * (1 - Math.pow(0.8, f));
+
+    if (y < stageEnd + vh || snap) {
+      cards.forEach(function (card, i) {
+        /* Wrap so the first project has a neighbour above and the last one below */
+        var d = ((((i - pos + N / 2) % N) + N) % N) - N / 2;
+        var a = Math.abs(d), near = Math.max(0, 1 - a);
+        var w = thumb.w + (big.w - thumb.w) * near;
+        var h = thumb.h + (big.h - thumb.h) * near;
+        var off = Math.min(a, 1) * ((big.h + thumb.h) / 2 + 8) + Math.max(0, a - 1) * (thumb.h + 8);
+        var cy = mid + (d < 0 ? -off : off);
+        card.style.width = w.toFixed(1) + 'px';
+        card.style.height = h.toFixed(1) + 'px';
+        card.style.transform = 'translate(-50%,' + (cy - h / 2).toFixed(1) + 'px)';
+        card.style.filter = 'grayscale(' + (1 - near).toFixed(2) + ') brightness(' + (0.34 + 0.66 * near).toFixed(2) + ')';
+        card.style.clipPath = bend(w, h, cy, vel * 2600);
+      });
+      tracks.forEach(function (t) { t.style.transform = 'translateY(' + (-pos * 1.25).toFixed(3) + 'em)'; });
+      var now = Math.round(pos);
+      if (now !== active) {
+        active = now;
+        nameBtns.forEach(function (b, i) { b.classList.toggle('on', i === now); });
+      }
+    }
+    about();
+    if (pos !== target || vel > 0.00005) request();
+  }
+  function request() { if (!raf) raf = requestAnimationFrame(function () { draw(false); }); }
+
+  /* About: turning card and skills wheel follow the scroll */
+  var poster = document.querySelector('.poster');
+  var track = document.querySelector('.poster-track');
+  var skills = Array.prototype.slice.call(document.querySelectorAll('.skill'));
+  function about() {
+    if (calm.matches) return;
+    var r = track.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < vh) {
+      var t = clamp((vh - r.top) / (vh + r.height), 0, 1);
+      var turn = clamp((t - 0.56) / 0.16, 0, 1);
+      turn = turn * turn * (3 - 2 * turn);
+      poster.style.setProperty('--ry', (-32 + t * 40 + turn * 180).toFixed(1) + 'deg');
+      poster.style.setProperty('--rz', (-6 + t * 10).toFixed(1) + 'deg');
+    }
+    skills.forEach(function (s) {
+      var b = s.getBoundingClientRect();
+      if (b.bottom < -200 || b.top > vh + 200) return;
+      var c = clamp((b.top + b.height / 2 - vh / 2) / (vh / 2), -1, 1);
+      var m = Math.max(0, Math.abs(c) - 0.12);
+      s.style.setProperty('--rx', (-Math.sign(c) * m * 62).toFixed(1) + 'deg');
+      s.style.setProperty('--sc', (1 - m * 0.12).toFixed(3));
+      s.style.setProperty('--op', (1 - m * 0.85).toFixed(2));
+    });
+  }
+
+  function goTo(i) { window.scrollTo({ top: i * step, behavior: calm.matches ? 'auto' : 'smooth' }); }
+  nameBtns.forEach(function (b, i) { b.addEventListener('click', function () { goTo(i % N); }); });
+
+  /* Project panel */
+  var panel = document.getElementById('panel');
+  var images = document.getElementById('p-images');
+  function open(card) {
+    var d = card.dataset;
+    panel.querySelectorAll('[data-f]').forEach(function (el) { el.textContent = d[el.dataset.f]; });
+    images.textContent = '';
+    d.images.split(' ').forEach(function (file, i) {
+      var img = new Image();
+      img.width = 1200;
+      img.height = 648;
+      img.alt = d.name + ' screenshot ' + (i + 1);
+      img.src = 'images/' + file + '.webp';
+      images.appendChild(img);
+    });
+    document.getElementById('p-visit').href = card.href;
+    document.getElementById('p-url').textContent = card.hostname;
+    panel.showModal();
+    panel.querySelector('.panel-r').scrollTop = 0;
+    document.body.classList.add('locked');
+  }
+  document.getElementById('p-close').addEventListener('click', function () { panel.close(); });
+  panel.addEventListener('close', function () { document.body.classList.remove('locked'); });
+  panel.addEventListener('click', function (e) {
+    if (!e.target.closest('.panel-r, .meta, .panel-about')) panel.close();
   });
+  cards.forEach(function (card, i) {
+    card.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !panel.showModal) return;
+      e.preventDefault();
+      if (i === active) open(card); else goTo(i);
+    });
+    card.addEventListener('focus', function () {
+      if (card.matches(':focus-visible')) { stage.scrollTop = 0; goTo(i); }
+    });
+  });
+
+  /* Mark the current section in the nav */
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = links.map(function (a) { return document.querySelector(a.hash); });
+  function mark() {
+    var cur = 0;
+    sections.forEach(function (s, i) { if (s.getBoundingClientRect().top < vh * 0.5) cur = i; });
+    links.forEach(function (a, i) {
+      if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  nav.classList.add('intro');
+  nav.addEventListener('animationend', function () { nav.classList.remove('intro'); });
+  window.addEventListener('scroll', function () { request(); mark(); }, { passive: true });
+  window.addEventListener('resize', function () { measure(); mark(); });
+  calm.addEventListener('change', measure);
+  measure();
+  if (location.hash.length > 1) {
+    var dest = document.getElementById(location.hash.slice(1));
+    if (dest) dest.scrollIntoView({ behavior: 'instant' });
+  }
+  draw(true);
+  mark();
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
